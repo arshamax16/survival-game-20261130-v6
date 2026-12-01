@@ -20,10 +20,6 @@ export const CONFIG = {
   shelterCollisionRadius: 2.2,// the tent is solid — nobody stands on its roof
   sleepRange: 5.0,            // E sleeps beside a shelter inside this — the same
                               // ground the night cold counts as "near camp"
-  shelterHugRange: 3.0,       // pressed against the tent wall (collision 2.2 m):
-                              // E sleeps here even while wolves circle the firelight
-  wolfImmediateRange: 3.0,    // a wolf inside this is on top of you — E fights it
-                              // before anything else, even beside the tent
   campfireCollisionRadius: 1.1, // and nobody stands inside the flames
   wolfLungeRange: 5.5,        // a circling wolf lunges when the player comes this close
   wolfLungeDuration: 3.0,     // seconds a lunge lasts before the wolf falls back

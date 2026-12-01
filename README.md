@@ -1,12 +1,12 @@
-# Emberfall Vale v5 — a 3D survival game
+# Emberfall Vale v6 — a 3D survival game
 
 [![Make the best survival game](https://make.fun/badge/best-survival-game-20261130-2200.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
-[![Rank](https://make.fun/badge/best-survival-game-20261130-2200/arshamax16/survival-game-20261130-v5/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
-[![Reward](https://make.fun/badge/best-survival-game-20261130-2200/arshamax16/survival-game-20261130-v5/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
+[![Rank](https://make.fun/badge/best-survival-game-20261130-2200/arshamax16/survival-game-20261130-v6/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
+[![Reward](https://make.fun/badge/best-survival-game-20261130-2200/arshamax16/survival-game-20261130-v6/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
 
 An original 3D survival game built for the make.fun **"Make the best survival game"** bounty. Stranded in a valley the sun forgets each night, you chop pines for wood, crack boulders for stone, pick emberberries to stay fed — and raise a campfire before the gloom wolves come down from the ridge.
 
-v5 is the E-sleep + fibre-fixed game: pressing E beside the shelter at night now sleeps even while wolves circle the firelight, E harvests the node the hover label names, fibre tufts are forgiving to click, and the Sleep button's fine print says what is actually missing. A first-time player can raise the campfire before dark, quests visibly complete, gathering aims where you point, spent nodes look spent, wolves fight fair, and cooked meat heals.
+v6 is the unconditional-E-sleep game: pressing E beside the shelter at night now ALWAYS sleeps — exactly like the Sleep button — with no hug-distance or wolf condition, because v5's 3.0 m hug + 3.0 m wolf guard failed 2/3 in real play (real players stand 3–4 m from the tent centre; the CDP suite staged 2.7 m). A click that lands on nothing in reach now says "Too far" instead of harvesting a nearer different node (clicking a pine from a few metres out used to give berries from the bush at your feet), and quest 1 "Gather wood & stone" now needs both a felled pine AND a split boulder. A first-time player can raise the campfire before dark, quests visibly complete, gathering aims where you point, spent nodes look spent, wolves fight fair, and cooked meat heals.
 
 ## Play
 

@@ -53,6 +53,8 @@ class Game {
     this.clock = new THREE.Clock();
     this.gatherCd = 0;
     this.interactQueue = [];   // buffered swings: rapid presses queue up, never vanish
+    this.gatheredWood = false; // quest 1 needs BOTH halves: a felled pine
+    this.gatheredStone = false; // AND a split boulder — either alone used to tick it
     this.raycaster = new THREE.Raycaster();
     this.pointerNdc = new THREE.Vector2(0, 0);
     this.pointerOnScreen = false;
@@ -184,18 +186,17 @@ class Game {
       if (this.interactQueue.length < 2) this.interactQueue.push(clickEvent || null);
       return;
     }
-    // Pressed against the tent at night, E means sleep — even while wolves
-    // circle the firelight 4-7 m out. The v4 order (any wolf inside 7 m
-    // wins) made E-sleep unreachable in real play: a circling wolf always
-    // stole the press, and the button was the only way to sleep. Only a
-    // wolf right on top of you (inside 3 m, about to bite) still wins the
-    // swing first.
+    // Keyboard E beside the shelter at night ALWAYS sleeps — exactly like
+    // the Sleep Till Dawn button (key 6). No hug distance, no wolf
+    // condition: v5's hug (≤3.0 m from the tent centre) + wolf (≤3.0 m)
+    // guard made E-sleep fail 2/3 in real play — real players stand 3–4 m
+    // from the centre (outside the 2.2 m wall, on bushes), while the CDP
+    // suite staged exactly 2.7 m. The tent is the safe place; pressing E
+    // there at night is the player's own choice, button included.
+    // A CLICK is an explicitly aimed action, so it keeps the old order
+    // below (wolf first, then sleep) — only the E key is unconditional.
     const shelter = this.world.nearestShelter(this.player.pos, CONFIG.sleepRange);
-    if (shelter && this.state.isNight) {
-      const shelterDist = Math.hypot(shelter.pos.x - this.player.pos.x, shelter.pos.z - this.player.pos.z);
-      const wolfClose = this.wolves.nearestWolf(this.player.pos, CONFIG.wolfImmediateRange);
-      if (shelterDist <= CONFIG.shelterHugRange && !wolfClose) { this.sleep(); return; }
-    }
+    if (!clickEvent && shelter && this.state.isNight) { this.sleep(); return; }
     // A wolf close by always wins the swing: fighting must never chop the
     // tree standing next to the thing biting you.
     const wolf = this.wolves.nearestWolf(this.player.pos, CONFIG.wolfPriorityRange);
@@ -214,6 +215,15 @@ class Game {
     if (clickEvent) {
       const aimed = this.aimAt(clickEvent);
       if (aimed === 'handled' || aimed === 'far') return;
+      if (!aimed) {
+        // A click that lands on nothing in reach harvests nothing: it used
+        // to fall through to the centre ray / nearest node, so clicking a
+        // pine from a few metres out gave berries from the bush at the
+        // player's feet instead of "Too far". Say so and stop. (Keyboard E
+        // keeps the pointer → centre → nearest fallback below.)
+        this.tooFarFeedback();
+        return;
+      }
       target = aimed;
     }
     if (!target) target = this.pointerNode();
@@ -475,7 +485,8 @@ class Game {
         this.world.fellTree(target);
         this.sounds.build();
         this.hud.toast(`The pine comes down — ${CONFIG.woodPerTree} wood in all`);
-        this.hud.checkObjective(1, true);
+        this.gatheredWood = true;
+        if (this.gatheredWood && this.gatheredStone) this.hud.checkObjective(1, true);
       }
     } else if (target.kind === 'rock') {
       // One stone per crack, three cracks to the boulder: the count in the
@@ -489,7 +500,8 @@ class Game {
         target.regrowAt = nowSec + CONFIG.stumpRegrowSec;
         this.sounds.build();
         this.hud.toast(`The boulder splits — ${CONFIG.stonePerRock} stone in all`);
-        this.hud.checkObjective(1, true);
+        this.gatheredStone = true;
+        if (this.gatheredWood && this.gatheredStone) this.hud.checkObjective(1, true);
       }
     } else if (target.kind === 'tuft') {
       this.hud.floatText(`Cut ${target.hits}/1`, '#e8d98a');

@@ -23,6 +23,12 @@
 // label names, fibre tufts are forgiving to click, and the Sleep button's
 // fine print says what is actually missing. The boulder crack counter and
 // the +HP heal float were probed and work as designed — no change there.
+// v6 hands in the unconditional-E-sleep game: same entrypoint, same dossier
+// shape, with the v5 browser-playtest findings fixed — E beside the shelter
+// at night now ALWAYS sleeps, exactly like the Sleep button, with no hug
+// distance or wolf condition (v5's 3.0 m guards failed 2/3 in real play);
+// a click that lands on nothing in reach now says "Too far" instead of
+// harvesting a nearer different node; quest 1 needs both wood AND stone.
 
 import { closeSync, cpSync, existsSync, lstatSync, mkdirSync, openSync, readdirSync, readSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
